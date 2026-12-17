@@ -4,7 +4,7 @@
   "metadata": {
     "colab": {
       "provenance": [],
-      "authorship_tag": "ABX9TyMF5/3iYzP5tCn0Q4N3b6gq",
+      "authorship_tag": "ABX9TyNZdRLh0yW5YRkqsZVIFfQX",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -28,54 +28,49 @@
     },
     {
       "cell_type": "code",
-      "execution_count": 3,
+      "execution_count": 1,
       "metadata": {
         "colab": {
           "base_uri": "https://localhost:8080/"
         },
-        "id": "hzrqRV55kTdM",
-        "outputId": "1d821410-f136-4fd7-df63-82a2f857bc10"
+        "id": "AFEFu2tGmAGT",
+        "outputId": "252975c2-49e8-431d-c688-98b3564cac9e"
       },
       "outputs": [
         {
           "output_type": "stream",
           "name": "stdout",
           "text": [
-            "Student Names: ['Arun', 'Bala', 'Charan', 'Divya']\n",
-            "Marks: [85, 90, 75, 95]\n",
-            "Total Number of Students: 4\n",
-            "Student with Highest Mark: Divya - 95\n",
-            "Average Mark: 86.25\n"
+            "Student IDs: {101, 102, 103, 104, 105}\n",
+            "Number of Unique Student IDs: 5\n",
+            "After adding 106: {101, 102, 103, 104, 105, 106}\n",
+            "After removing 102: {101, 103, 104, 105, 106}\n",
+            "ID 103 exists in the set.\n"
           ]
         }
       ],
       "source": [
-        "records = [\n",
-        "    (\"Arun\", 85),\n",
-        "    (\"Bala\", 90),\n",
-        "    (\"Charan\", 75),\n",
-        "    (\"Divya\", 95)\n",
-        "]\n",
+        "student_ids = {101, 102, 103, 101, 104, 102, 105}\n",
         "\n",
-        "# 1. All student names\n",
-        "names = [name for name, _ in records]\n",
-        "print(\"Student Names:\", names)\n",
+        "# 1. Display the set (duplicates are automatically removed)\n",
+        "print(\"Student IDs:\", student_ids)\n",
         "\n",
-        "# 2. All marks\n",
-        "scores = [score for _, score in records]\n",
-        "print(\"Marks:\", scores)\n",
+        "# 2. Find the number of unique student IDs\n",
+        "print(\"Number of Unique Student IDs:\", len(student_ids))\n",
         "\n",
-        "# 3. Total number of students\n",
-        "total_students = len(records)\n",
-        "print(\"Total Number of Students:\", total_students)\n",
+        "# 3. Add a new ID\n",
+        "student_ids.add(106)\n",
+        "print(\"After adding 106:\", student_ids)\n",
         "\n",
-        "# 4. Student with highest mark\n",
-        "top_name, top_score = max(records, key=lambda item: item[1])\n",
-        "print(f\"Student with Highest Mark: {top_name} - {top_score}\")\n",
+        "# 4. Remove one ID\n",
+        "student_ids.remove(102)\n",
+        "print(\"After removing 102:\", student_ids)\n",
         "\n",
-        "# 5. Average mark\n",
-        "average_mark = sum(scores) / total_students\n",
-        "print(\"Average Mark:\", average_mark)"
+        "# 5. Check whether ID 103 exists\n",
+        "if 103 in student_ids:\n",
+        "    print(\"ID 103 exists in the set.\")\n",
+        "else:\n",
+        "    print(\"ID 103 does not exist in the set.\")"
       ]
     }
   ]
