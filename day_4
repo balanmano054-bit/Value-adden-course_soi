@@ -1,0 +1,82 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMF5/3iYzP5tCn0Q4N3b6gq",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/balanmano054-bit/Value-adden-course_soi/blob/main/day_4\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "hzrqRV55kTdM",
+        "outputId": "1d821410-f136-4fd7-df63-82a2f857bc10"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Student Names: ['Arun', 'Bala', 'Charan', 'Divya']\n",
+            "Marks: [85, 90, 75, 95]\n",
+            "Total Number of Students: 4\n",
+            "Student with Highest Mark: Divya - 95\n",
+            "Average Mark: 86.25\n"
+          ]
+        }
+      ],
+      "source": [
+        "records = [\n",
+        "    (\"Arun\", 85),\n",
+        "    (\"Bala\", 90),\n",
+        "    (\"Charan\", 75),\n",
+        "    (\"Divya\", 95)\n",
+        "]\n",
+        "\n",
+        "# 1. All student names\n",
+        "names = [name for name, _ in records]\n",
+        "print(\"Student Names:\", names)\n",
+        "\n",
+        "# 2. All marks\n",
+        "scores = [score for _, score in records]\n",
+        "print(\"Marks:\", scores)\n",
+        "\n",
+        "# 3. Total number of students\n",
+        "total_students = len(records)\n",
+        "print(\"Total Number of Students:\", total_students)\n",
+        "\n",
+        "# 4. Student with highest mark\n",
+        "top_name, top_score = max(records, key=lambda item: item[1])\n",
+        "print(f\"Student with Highest Mark: {top_name} - {top_score}\")\n",
+        "\n",
+        "# 5. Average mark\n",
+        "average_mark = sum(scores) / total_students\n",
+        "print(\"Average Mark:\", average_mark)"
+      ]
+    }
+  ]
+}
